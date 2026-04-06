@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equipamentos e Impressoras</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #eef1f5;
+  margin: 0;
+}
+
+.header {
+  background: #0078d4;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  padding: 15px;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+}
+
+.title {
+  font-weight: bold;
+}
+
+.content {
+  display: none;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #444;
+}
+
+ul {
+  margin-top: 10px;
+  padding-left: 18px;
+}
+
+.buttons {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+button {
+  background: #0078d4;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #4caf50;
+}
+
+button.support {
+  background: #f59e0b;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h2>🖨️ Equipamentos e Impressoras</h2>
+</div>
+
+<div class="container">
+
+<!-- IMPRESSORA -->
+<div class="card" onclick="toggle(this)">
+  <div class="title">🖨️ Impressora não imprime</div>
+  <div class="content">
+
+    Verifique:
+
+    <ul>
+      <li>Se a impressora está ligada</li>
+      <li>Se há papel na bandeja</li>
+      <li>Se não há erro ou luz vermelha</li>
+      <li>Se está conectada na rede</li>
+    </ul>
+
+    Dica:
+    <ul>
+      <li>Reinicie a impressora</li>
+      <li>Tente imprimir novamente</li>
+    </ul>
+
+  </div>
+</div>
+
+<!-- COMPUTADOR -->
+<div class="card" onclick="toggle(this)">
+  <div class="title">💻 Computador não liga</div>
+  <div class="content">
+
+    Verifique:
+
+    <ul>
+      <li>Cabo de energia conectado</li>
+      <li>Tomada funcionando</li>
+      <li>Fonte ligada</li>
+    </ul>
+
+    Caso não ligue, acione o suporte.
+
+  </div>
+</div>
+
+<!-- MONITOR -->
+<div class="card" onclick="toggle(this)">
+  <div class="title">🖥️ Monitor sem imagem</div>
+  <div class="content">
+
+    Verifique:
+
+    <ul>
+      <li>Cabo HDMI/VGA conectado</li>
+      <li>Monitor ligado</li>
+      <li>Entrada correta selecionada</li>
+    </ul>
+
+  </div>
+</div>
+
+<!-- PERIFERICOS -->
+<div class="card" onclick="toggle(this)">
+  <div class="title">⌨️ Mouse ou teclado não funciona</div>
+  <div class="content">
+
+    Verifique:
+
+    <ul>
+      <li>Se está conectado corretamente</li>
+      <li>Troque a porta USB</li>
+      <li>Se for sem fio, verifique a bateria</li>
+    </ul>
+
+  </div>
+</div>
+
+<!-- LENTO -->
+<div class="card" onclick="toggle(this)">
+  <div class="title">⚙️ Computador lento</div>
+  <div class="content">
+
+    Tente:
+
+    <ul>
+      <li>Fechar programas abertos</li>
+      <li>Reiniciar o computador</li>
+      <li>Evitar muitos sistemas simultâneos</li>
+    </ul>
+
+  </div>
+</div>
+
+<!-- FINAL -->
+<div class="card" onclick="toggle(this)">
+  <div class="title">❗ Ainda com problemas?</div>
+  <div class="content">
+
+    Se o problema continuar:
+
+    <div class="buttons">
+      <button class="support" onclick="event.stopPropagation(); window.open('https://pmdbr.atlassian.net/servicedesk/customer/portal/35')">
+        🛠️ Abrir chamado
+      </button>
+    </div>
+
+  </div>
+</div>
+
+</div>
+
+<script>
+function toggle(el) {
+  const content = el.querySelector(".content");
+  content.style.display = content.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>
